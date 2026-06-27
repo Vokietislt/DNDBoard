@@ -1,0 +1,26 @@
+{
+  "id": "boss",
+  "name": "Boss Fight",
+  "mobs": [
+    {
+      "name": "Priebezda",
+      "hp": 200,
+      "move": 3,
+      "count": 1,
+      "lane": "bottom",
+      "boss": true,
+      "image": "Priebezda - nail rifle, gas aoe attack, immunity to gas. Boss 1.jfif",
+      "special": "Nail Rifle · Gas AoE · Immune to Gas",
+      "info": "Damage: d10 rifle (single target). Gas AoE: d8 to all in range, applied each turn while in gas. Immune to gas damage."
+    }
+  ],
+  "story": {
+    "title": "KAYN SPEAKS",
+    "text": "\"You think you're the heroes here? Look around you. This warehouse, these goods — they belong to people who had them stolen first. We are just taking back what was ours.\n\nEvery 'good guy' standing in this room is on the payroll of the people who started this. You've been protecting thieves.\n\nSo... what will it be?\""
+  },
+  "choices": [
+    { "label": "Fight Priebezda",                          "class": "fight"   },
+    { "label": "Side with Kayn — turn on your allies",     "class": "fight",  "flipAll": true },
+    { "label": "Stand down and listen to Kayn",            "class": "peace"   }
+  ]
+}

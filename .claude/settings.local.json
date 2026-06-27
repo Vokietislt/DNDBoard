@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c ' *)",
+      "Skill(run)",
+      "Skill(run:*)",
+      "Bash(node server.js)",
+      "Bash(curl -s http://localhost:3000/api/wave/1)",
+      "Bash(curl -s \"http://localhost:3000/images/Burgler%20-%20melle%2C%20bat%20user%2C%20level%201.jfif\" -o /dev/null -w \"%{http_code}\")",
+      "PowerShell(Stop-Process -Name \"node\" -Force -ErrorAction SilentlyContinue; Start-Sleep -Seconds 1; Start-Process -NoNewWindow -FilePath \"node\" -ArgumentList \"c:\\\\darbai\\\\DNDBoard\\\\server.js\"; Start-Sleep -Seconds 2; \\(Invoke-WebRequest -Uri \"http://localhost:3000/api/players\" -UseBasicParsing\\).Content)"
+    ]
+  }
+}

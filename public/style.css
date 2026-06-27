@@ -1,0 +1,320 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: #12121e;
+  color: #dde;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#app {
+  display: flex;
+  height: 100vh;
+}
+
+/* ── Canvas ─────────────────────────────────── */
+#canvas-wrap {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: #0c0c18;
+}
+
+#board {
+  display: block;
+  cursor: crosshair;
+}
+
+#tooltip {
+  position: absolute;
+  background: rgba(10,12,28,.95);
+  border: 1px solid #334;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: .75rem;
+  pointer-events: none;
+  z-index: 10;
+  display: none;
+  max-width: 180px;
+  line-height: 1.5;
+}
+
+/* ── Sidebar ─────────────────────────────────── */
+#sidebar {
+  width: 260px;
+  min-width: 260px;
+  background: #161628;
+  border-left: 2px solid #222244;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.panel {
+  background: #1c1c38;
+  border: 1px solid #262650;
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.panel-label {
+  font-size: .68rem;
+  letter-spacing: .1em;
+  color: #556;
+  margin-bottom: 2px;
+}
+
+/* ── Turn panel ─────────────────────────────── */
+#turn-num {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #e94560;
+  text-align: center;
+}
+
+#phase-badge {
+  text-align: center;
+  border-radius: 20px;
+  padding: 3px 0;
+  font-size: .8rem;
+  font-weight: 600;
+}
+#phase-badge.good { background:#163326; color:#4cff8a; }
+#phase-badge.bad  { background:#331616; color:#ff4c4c; }
+
+#btn-end-turn {
+  background: #e94560;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px;
+  font-size: .9rem;
+  cursor: pointer;
+  margin-top: 2px;
+}
+#btn-end-turn:hover { background:#c73850; }
+
+/* ── Wave buttons ───────────────────────────── */
+.wave-btn {
+  background: #163326;
+  color: #4cff8a;
+  border: 1px solid #1e4a36;
+  border-radius: 5px;
+  padding: 7px 10px;
+  text-align: left;
+  cursor: pointer;
+  font-size: .82rem;
+}
+.wave-btn:hover:not(:disabled) { background:#1e4a36; }
+.wave-btn:disabled { background:#111; color:#335; border-color:#222; cursor:not-allowed; }
+.wave-btn.done { background:#0d1f18; color:#246; border-color:#1a3; text-decoration:line-through; }
+
+
+/* ── Tools ──────────────────────────────────── */
+#tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.tool-btn {
+  background: #1a2040;
+  color: #88aacc;
+  border: 1px solid #2a3060;
+  border-radius: 5px;
+  padding: 6px;
+  cursor: pointer;
+  font-size: .8rem;
+}
+.tool-btn:hover { background:#2a3060; }
+.tool-btn.active { background:#0f3060; color:#4499ff; border-color:#4499ff; }
+
+/* ── Inputs ─────────────────────────────────── */
+input, select {
+  background: #12122a;
+  border: 1px solid #2a2a50;
+  border-radius: 5px;
+  padding: 6px 8px;
+  color: #dde;
+  font-size: .82rem;
+  width: 100%;
+}
+input:focus, select:focus { outline: 1px solid #4499ff; }
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+
+#btn-add-entity {
+  background: #163326;
+  color: #4cff8a;
+  border: 1px solid #1e4a36;
+  border-radius: 5px;
+  padding: 8px;
+  cursor: pointer;
+  font-size: .82rem;
+  margin-top: 2px;
+}
+#btn-add-entity:hover { background:#1e4a36; }
+
+/* ── Selected entity ────────────────────────── */
+#sel-name {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #fff;
+}
+
+.hp-bar {
+  background: #111;
+  border-radius: 4px;
+  height: 10px;
+  overflow: hidden;
+  margin: 4px 0;
+}
+.hp-fill {
+  height: 100%;
+  background: #4cff8a;
+  transition: width .3s, background .3s;
+  border-radius: 4px;
+}
+.hp-fill.mid  { background: #ffaa00; }
+.hp-fill.low  { background: #ff4444; }
+
+#sel-hp-text {
+  font-size: .75rem;
+  color: #889;
+}
+
+#sel-buffs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  min-height: 20px;
+}
+.buff-chip {
+  background: #26143a;
+  color: #cc88ff;
+  border-radius: 10px;
+  padding: 2px 7px;
+  font-size: .7rem;
+}
+
+.act-btn {
+  background: #1a2040;
+  color: #aac;
+  border: 1px solid #2a3060;
+  border-radius: 5px;
+  padding: 6px;
+  cursor: pointer;
+  font-size: .78rem;
+  width: 100%;
+}
+.act-btn:hover { background:#2a3060; }
+.act-btn.danger { background:#3a1616; color:#ff6666; border-color:#5a2222; }
+.act-btn.danger:hover { background:#5a2222; }
+
+/* ── Session ────────────────────────────────── */
+#btn-save { background:#0f2a50; color:#4499ff; border:1px solid #1a3a70; border-radius:5px; padding:7px; cursor:pointer; font-size:.82rem; }
+#btn-load { background:#163326; color:#4cff8a; border:1px solid #1e4a36; border-radius:5px; padding:7px; cursor:pointer; font-size:.82rem; }
+#btn-save:hover { background:#1a3a70; }
+#btn-load:hover { background:#1e4a36; }
+.danger-sm { background:#3a1616; color:#ff6666; border:1px solid #5a2222; border-radius:5px; padding:6px; cursor:pointer; font-size:.78rem; margin-top:2px; }
+.danger-sm:hover { background:#5a2222; }
+
+/* ── Modals ─────────────────────────────────── */
+.hidden { display: none !important; }
+
+#modal-bg, #secret-bg, #story-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+#modal {
+  background: #161628;
+  border: 2px solid #2a2a50;
+  border-radius: 12px;
+  padding: 24px;
+  min-width: 300px;
+  max-width: 460px;
+  width: 90vw;
+}
+
+#modal-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #e94560;
+  margin-bottom: 14px;
+}
+
+#modal-body { display:flex; flex-direction:column; gap:8px; }
+#modal-body input, #modal-body textarea {
+  width: 100%;
+}
+#modal-body textarea {
+  background:#12122a; border:1px solid #2a2a50; border-radius:5px;
+  padding:8px; color:#dde; font-size:.85rem; min-height:80px; resize:vertical;
+}
+#modal-body label { font-size:.8rem; color:#889; margin-bottom:-4px; }
+
+#modal-footer {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+#modal-ok     { background:#e94560; color:#fff; border:none; border-radius:6px; padding:8px 18px; cursor:pointer; }
+#modal-cancel { background:#333; color:#aaa; border:none; border-radius:6px; padding:8px 18px; cursor:pointer; }
+
+
+/* ── Boss story overlay ─────────────────────── */
+#story-box {
+  background: #100a1e;
+  border: 2px solid #e94560;
+  border-radius: 14px;
+  padding: 36px;
+  max-width: 600px;
+  width: 90vw;
+  text-align: center;
+}
+#story-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #e94560;
+  margin-bottom: 16px;
+  letter-spacing: .1em;
+}
+#story-text {
+  font-size: .95rem;
+  line-height: 1.8;
+  color: #ddbbcc;
+  margin-bottom: 24px;
+  white-space: pre-wrap;
+}
+#story-choices {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.story-choice {
+  padding: 10px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: .9rem;
+  border: none;
+}
+.story-choice.fight   { background:#e94560; color:#fff; }
+.story-choice.peace   { background:#163326; color:#4cff8a; border:1px solid #4cff8a; }
+.story-choice.dismiss { background:#333; color:#aaa; }

@@ -1,0 +1,9 @@
+{
+  "id": 1,
+  "name": "Wave 1 – Burglars",
+  "mobs": [
+    { "name": "Burglar", "hp": 25, "move": 4, "count": 2, "lane": "left",   "image": "Burgler - melle, bat user, level 1.jfif", "special": "Melee · Bat", "info": "Damage: d6 (1-6, avg 3-4). Weak entry-level threat." },
+    { "name": "Burglar", "hp": 25, "move": 4, "count": 2, "lane": "right",  "image": "Burgler - melle, bat user, level 1.jfif", "special": "Melee · Bat", "info": "Damage: d6 (1-6, avg 3-4). Weak entry-level threat." },
+    { "name": "Burglar", "hp": 25, "move": 4, "count": 1, "lane": "bottom", "image": "Burgler - melle, bat user, level 1.jfif", "special": "Melee · Bat", "info": "Damage: d6 (1-6, avg 3-4). Weak entry-level threat." }
+  ]
+}

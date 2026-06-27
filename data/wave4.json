@@ -1,0 +1,9 @@
+{
+  "id": 4,
+  "name": "Wave 4 – Flying Drones",
+  "mobs": [
+    { "name": "Drone", "hp": 40, "move": 5, "count": 2, "lane": "left",   "image": "Flying drone - ranged, nail pistol, level 4.jfif", "special": "Ranged · Nail Pistol", "info": "Damage: d6 (1-6, avg 4). Attacks from range — moves fast, prioritise taking these down early." },
+    { "name": "Drone", "hp": 40, "move": 5, "count": 2, "lane": "right",  "image": "Flying drone - ranged, nail pistol, level 4.jfif", "special": "Ranged · Nail Pistol", "info": "Damage: d6 (1-6, avg 4). Attacks from range — moves fast, prioritise taking these down early." },
+    { "name": "Drone", "hp": 40, "move": 5, "count": 2, "lane": "bottom", "image": "Flying drone - ranged, nail pistol, level 4.jfif", "special": "Ranged · Nail Pistol", "info": "Damage: d6 (1-6, avg 4). Attacks from range — moves fast, prioritise taking these down early." }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": 3,
+  "name": "Wave 3 – Explosive Robots",
+  "mobs": [
+    { "name": "Exp. Robot", "hp": 55, "move": 2, "count": 2, "lane": "left",   "image": "Explosive robot - melle fighter, detonates on death, level 3.jfif", "special": "Melee · ⚠ Detonates on death!", "info": "Damage: d6 melee. On death: d10 explosion to all adjacent tiles. Don't let players stand next to it when low." },
+    { "name": "Exp. Robot", "hp": 55, "move": 2, "count": 2, "lane": "right",  "image": "Explosive robot - melle fighter, detonates on death, level 3.jfif", "special": "Melee · ⚠ Detonates on death!", "info": "Damage: d6 melee. On death: d10 explosion to all adjacent tiles. Don't let players stand next to it when low." },
+    { "name": "Exp. Robot", "hp": 55, "move": 2, "count": 2, "lane": "bottom", "image": "Explosive robot - melle fighter, detonates on death, level 3.jfif", "special": "Melee · ⚠ Detonates on death!", "info": "Damage: d6 melee. On death: d10 explosion to all adjacent tiles. Don't let players stand next to it when low." }
+  ]
+}

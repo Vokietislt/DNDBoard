@@ -1,0 +1,9 @@
+{
+  "id": 2,
+  "name": "Wave 2 – Ninjas",
+  "mobs": [
+    { "name": "Ninja", "hp": 35, "move": 5, "count": 2, "lane": "left",   "image": "Ninja - melle, nuncjuk user, level 2.jfif", "special": "Melee · Nunchuk", "info": "Damage: d8 (1-8, avg 5). Faster than burglars, hits harder." },
+    { "name": "Ninja", "hp": 35, "move": 5, "count": 2, "lane": "right",  "image": "Ninja - melle, nuncjuk user, level 2.jfif", "special": "Melee · Nunchuk", "info": "Damage: d8 (1-8, avg 5). Faster than burglars, hits harder." },
+    { "name": "Ninja", "hp": 35, "move": 5, "count": 1, "lane": "bottom", "image": "Ninja - melle, nuncjuk user, level 2.jfif", "special": "Melee · Nunchuk", "info": "Damage: d8 (1-8, avg 5). Faster than burglars, hits harder." }
+  ]
+}
